@@ -9,6 +9,7 @@ import raport.service.compensatory_time.CompensatoryTimeService;
 import raport.service.daily_shift.DailyShiftService;
 import raport.service.financial_assistance.FinancialAssistanceService;
 import raport.service.service_book.ServiceBookSupplementService;
+import raport.service.shift_results.ShiftResultsService;
 import raport.service.shift_transfer.ShiftTransferService;
 
 import java.nio.charset.StandardCharsets;
@@ -38,7 +39,7 @@ class PdfReportFacadeTest {
         when(compensatory.generateAndSaveReport(any(RaportData.class))).thenReturn(docx.toString());
 
         PdfReportFacade facade = new PdfReportFacade(
-                compensatory, dailyShift, serviceBook, mock(ShiftTransferService.class), mock(FinancialAssistanceService.class), converter);
+                compensatory, dailyShift, serviceBook, mock(ShiftTransferService.class), mock(FinancialAssistanceService.class), mock(ShiftResultsService.class), converter);
 
         GeneratedFile out = facade.createOtgulPdf(new RaportData());
 
@@ -66,7 +67,7 @@ class PdfReportFacadeTest {
         when(dailyShift.generateAndSaveReport(any(DailyShiftRaportData.class))).thenReturn(docx.toString());
 
         PdfReportFacade facade = new PdfReportFacade(
-                compensatory, dailyShift, serviceBook, mock(ShiftTransferService.class), mock(FinancialAssistanceService.class), converter);
+                compensatory, dailyShift, serviceBook, mock(ShiftTransferService.class), mock(FinancialAssistanceService.class), mock(ShiftResultsService.class), converter);
 
         GeneratedFile out = facade.createSutkiPdf(new DailyShiftRaportData());
 

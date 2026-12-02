@@ -5,11 +5,13 @@ import raport.model.DailyShiftRaportData;
 import raport.model.FinancialAssistanceData;
 import raport.model.RaportData;
 import raport.model.ServiceBookSupplementData;
+import raport.model.ShiftResultsData;
 import raport.model.ShiftTransferData;
 import raport.service.compensatory_time.CompensatoryTimeService;
 import raport.service.daily_shift.DailyShiftService;
 import raport.service.financial_assistance.FinancialAssistanceService;
 import raport.service.service_book.ServiceBookSupplementService;
+import raport.service.shift_results.ShiftResultsService;
 import raport.service.shift_transfer.ShiftTransferService;
 
 import java.io.IOException;
@@ -24,6 +26,7 @@ public class PdfReportFacade {
     private final ServiceBookSupplementService serviceBookSupplementService;
     private final ShiftTransferService shiftTransferService;
     private final FinancialAssistanceService financialAssistanceService;
+    private final ShiftResultsService shiftResultsService;
     private final DocxToPdfConverter docxToPdfConverter;
 
     public PdfReportFacade(
@@ -32,6 +35,7 @@ public class PdfReportFacade {
             ServiceBookSupplementService serviceBookSupplementService,
             ShiftTransferService shiftTransferService,
             FinancialAssistanceService financialAssistanceService,
+            ShiftResultsService shiftResultsService,
             DocxToPdfConverter docxToPdfConverter
     ) {
         this.compensatoryTimeService = compensatoryTimeService;
@@ -39,6 +43,7 @@ public class PdfReportFacade {
         this.serviceBookSupplementService = serviceBookSupplementService;
         this.shiftTransferService = shiftTransferService;
         this.financialAssistanceService = financialAssistanceService;
+        this.shiftResultsService = shiftResultsService;
         this.docxToPdfConverter = docxToPdfConverter;
     }
 
@@ -66,6 +71,10 @@ public class PdfReportFacade {
 
     public GeneratedFile createFinancialAssistancePdf(FinancialAssistanceData data) throws IOException, InterruptedException {
         return readPdf(Path.of(financialAssistanceService.generateAndSaveReport(data)));
+    }
+
+    public GeneratedFile createShiftResultsPdf(ShiftResultsData data) throws IOException, InterruptedException {
+        return readPdf(Path.of(shiftResultsService.generateAndSaveReport(data)));
     }
 
     public GeneratedFile createServiceBookSupplementPdf(ServiceBookSupplementData data) throws IOException, InterruptedException {
